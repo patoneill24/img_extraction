@@ -15,6 +15,7 @@ def extract_frames(video_path, output_folder, target_fps=6):
 
     # Get original video FPS
     original_fps = cap.get(cv2.CAP_PROP_FPS)
+    print(f"Original FPS of the video: {original_fps}")
     
     # Calculate the interval: e.g., if video is 30fps and we want 6fps, 
     # we need to save every 5th frame (30 / 6 = 5).
@@ -29,7 +30,7 @@ def extract_frames(video_path, output_folder, target_fps=6):
     while True:
         success, frame = cap.read()
         
-        if not success:
+        if not success or frame_count > 508:  # Stop after processing 508 frames or if video ends
             break  # Video is finished
 
         # Only save if the current frame count is a multiple of the interval
@@ -37,7 +38,7 @@ def extract_frames(video_path, output_folder, target_fps=6):
             # Construct filename: e.g., "skittles_001.jpg"
             # Using the video filename as a prefix helps keep data organized
             video_name = os.path.splitext(os.path.basename(video_path))[0]
-            filename = f"{output_folder}/{video_name}_{saved_count:04d}.jpg"
+            filename = f"{output_folder}/{video_name}_{frame_count:04d}.jpg"
             
             cv2.imwrite(filename, frame)
             saved_count += 1
@@ -49,7 +50,7 @@ def extract_frames(video_path, output_folder, target_fps=6):
 
 # --- USAGE ---
 # Run this for your Skittles video
-extract_frames("./skittles_v_slow_006.MOV", "dataset/images_skittles", target_fps=6)
+# extract_frames("./skittles_v_slow_006.MOV", "dataset/images_skittles", target_fps=6)
 
 # Run this for your M&Ms video
-extract_frames("./m_n_m_v_slow_003.MOV", "dataset/images_mms", target_fps=6)
+extract_frames("./m_n_m_v_slow_003.MOV", "dataset/images_mms", target_fps=30)

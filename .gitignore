@@ -1,1 +1,8 @@
 /.mypy_cache
+dataset
+final_train
+m_n_m_v_slow_003.MOV
+obj.data
+obj.names
+.DS_Store
+delete_high_frames.py
